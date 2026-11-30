@@ -255,7 +255,38 @@ ${bookingOn ? `  <!-- Boeken -->
     </div>
   </section>
 
-` : ''}${(() => {
+` : ''}
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">${esc((c.contact_section || {}).eyebrow)}</p>
+            <h2>${esc((c.contact_section || {}).heading)}</h2>
+            <p class="section-intro">${esc((c.contact_section || {}).intro)}</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" ${waAttr}>${icon('whatsapp')} ${esc(hero.primary_cta)}</a>
+              <a class="btn btn-ghost" href="${telHref}">${icon('phone')} Bel direct</a>
+            </div>
+          </div>
+          <div class="contact-cards">
+            <a class="contact-row" ${waAttr}>
+              <span class="ci">${icon('whatsapp')}</span>
+              <span><span class="label">WhatsApp</span><br><span class="value">${esc(ct.whatsapp_display)}</span></span>
+              <span class="arrow">${icon('arrow')}</span>
+            </a>
+            <a class="contact-row" href="${telHref}">
+              <span class="ci">${icon('phone')}</span>
+              <span><span class="label">Telefoon</span><br><span class="value">${esc(ct.phone_display)}</span></span>
+              <span class="arrow">${icon('arrow')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+${(() => {
   const r = c.reviews || {};
   const items = arr(r.items).filter((x) => x && x.text && x.name).slice(0, 20);
   if (!r.enabled || !(r.embed || r.google_link || r.rating || items.length)) return '';
@@ -301,36 +332,6 @@ ${items.map((it) => { const n = Math.max(1, Math.min(5, Math.round(Number(String
   </section>
 `;
 })()}
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <div class="contact-grid">
-          <div>
-            <p class="eyebrow">${esc((c.contact_section || {}).eyebrow)}</p>
-            <h2>${esc((c.contact_section || {}).heading)}</h2>
-            <p class="section-intro">${esc((c.contact_section || {}).intro)}</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" ${waAttr}>${icon('whatsapp')} ${esc(hero.primary_cta)}</a>
-              <a class="btn btn-ghost" href="${telHref}">${icon('phone')} Bel direct</a>
-            </div>
-          </div>
-          <div class="contact-cards">
-            <a class="contact-row" ${waAttr}>
-              <span class="ci">${icon('whatsapp')}</span>
-              <span><span class="label">WhatsApp</span><br><span class="value">${esc(ct.whatsapp_display)}</span></span>
-              <span class="arrow">${icon('arrow')}</span>
-            </a>
-            <a class="contact-row" href="${telHref}">
-              <span class="ci">${icon('phone')}</span>
-              <span><span class="label">Telefoon</span><br><span class="value">${esc(ct.phone_display)}</span></span>
-              <span class="arrow">${icon('arrow')}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- Footer -->
