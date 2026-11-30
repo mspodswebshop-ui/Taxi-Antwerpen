@@ -68,6 +68,34 @@ button,input,textarea,select{font:inherit}
 .msg{min-height:1.4em;margin-top:12px;font-size:.9rem;color:var(--err)}
 .banner{background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.4);color:#ffb3b3;border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:16px}
 code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:.85em}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:1.8rem;font-weight:800;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.stat.hl{border-color:var(--accent);background:linear-gradient(180deg,rgba(247,181,0,.1),var(--surface))}
+.chart{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:10px}
+.chart .bar{flex:1;background:linear-gradient(180deg,var(--accent),rgba(247,181,0,.35));border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart .bar:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:.72rem;padding:3px 6px;border-radius:6px;white-space:nowrap;margin-bottom:4px}
+.chart-x{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:6px}
+.tab-btn .cnt{display:inline-block;margin-left:6px;background:var(--err);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 7px;font-weight:800}
+.tab-btn.active .cnt{background:#0a0c10;color:var(--accent)}
+.bk-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.bk{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:12px}
+.bk.nieuw{border-color:var(--accent);box-shadow:0 0 0 1px rgba(247,181,0,.25)}
+.bk-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.bk-head h3{margin:0;font-size:1.08rem}
+.bk-when{font-size:1.05rem;font-weight:800;color:var(--accent)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.chip.nieuw{background:var(--accent);color:#0a0c10}.chip.bevestigd{background:rgba(37,211,102,.15);color:var(--ok)}
+.chip.geweigerd,.chip.geannuleerd{background:rgba(255,93,93,.15);color:var(--err)}.chip.afgerond{background:var(--surface-2);color:var(--muted)}
+.bk-rows{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;font-size:.95rem}
+.bk-rows dt{color:var(--muted)}.bk-rows dd{margin:0;overflow-wrap:anywhere}
+.bk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn.green{background:var(--ok);color:#04210f}.btn.red{background:transparent;border:1px solid var(--err);color:var(--err)}
+.bk-meta{color:var(--muted);font-size:.8rem;margin-top:8px}
+.info{background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.35);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:16px}
+.info a{color:var(--ok)}
 @media(max-width:600px){.grid2{grid-template-columns:1fr}.check{margin-top:0}.admin-top{padding:12px 14px}}
 </style>
 </head>
@@ -76,9 +104,9 @@ code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:.85em}
 <script>
 (function(){
 'use strict';
-var VIEW=__VIEW__, SITE_URL=__SITE_URL__, ICONS=__ICONS__, CONFIG_OK=__CONFIG_OK__;
+var VIEW=__VIEW__, SITE_URL=__SITE_URL__, ICONS=__ICONS__, CONFIG_OK=__CONFIG_OK__, NOTIFY=__NOTIFY__;
 var app=document.getElementById('app');
-function h(tag,attrs){var el=document.createElement(tag);attrs=attrs||{};for(var k in attrs){var v=attrs[k];if(v==null)continue;if(k==='text')el.textContent=v;else if(k==='html')el.innerHTML=v;else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);else if(k in el&&k!=='list')el[k]=v;else el.setAttribute(k,v);}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c))c.forEach(function(x){if(x)el.appendChild(x);});else el.appendChild(typeof c==='string'?document.createTextNode(c):c);}return el;}
+function h(tag,attrs){var el=document.createElement(tag);attrs=attrs||{};for(var k in attrs){var v=attrs[k];if(v==null)continue;if(k==='text')el.textContent=v;else if(k==='html')el.innerHTML=v;else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);else if(k in el&&k!=='list')el[k]=v;else el.setAttribute(k,v);}function add(c){if(c==null||c===false)return;if(Array.isArray(c))c.forEach(add);else el.appendChild(typeof c==='string'||typeof c==='number'?document.createTextNode(String(c)):c);}for(var i=2;i<arguments.length;i++)add(arguments[i]);return el;}
 
 /* ---------------- LOGIN ---------------- */
 if(VIEW==='login'){
@@ -154,7 +182,97 @@ function serpBox(){var u=h('div',{class:'u'}),t=h('div',{class:'t'}),d=h('div',{
   function upd(){var s=data.seo||{};u.textContent=(s.canonical||SITE_URL||'').replace(/^https?:\/\//,'');t.textContent=s.meta_title||data.site.name||'';d.textContent=s.meta_description||data.site.description||'';}
   upd();return {el:h('div',{class:'serp'},u,t,d),upd:upd};}
 
+
+/* ---------- dashboard & boekingen ---------- */
+var bookings=[], bkFilter='nieuw', lastMaxId=null, bkBox=null, dashBox=null;
+function fmtDate(iso){if(!iso)return'-';var p=String(iso).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+function ago(ts){var d=new Date(ts),m=Math.round((Date.now()-d)/60000);if(m<1)return'net nu';if(m<60)return m+' min geleden';var h=Math.round(m/60);if(h<24)return h+' u geleden';return d.toLocaleDateString('nl-BE')+' '+d.toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});}
+function digitsOnly(v){var d=String(v||'').replace(/[^\d+]/g,'');if(d.indexOf('+')===0)return d.slice(1);if(d.indexOf('00')===0)return d.slice(2);if(d.indexOf('0')===0)return '32'+d.slice(1);return d;}
+function fill(tpl,b){var pr=b.price?('💶 '+b.price):'';return String(tpl||'').replace(/\{naam\}/g,b.name||'').replace(/\{datum\}/g,fmtDate(b.ride_date)).replace(/\{uur\}/g,b.ride_time||'').replace(/\{ophaal\}/g,b.pickup||'').replace(/\{bestemming\}/g,b.destination||'').replace(/\{prijs\}/g,pr).replace(/\n{2,}/g,'\n');}
+function api(url,opts){return fetch(url,opts).then(function(r){if(r.status===401){location.reload();throw new Error('uitgelogd');}return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Fout');return j;});});}
+
+function updateBadge(){var n=bookings.filter(function(b){return b.status==='nieuw';}).length;var t=document.querySelector('.tab-btn[data-tab=boekingen]');if(!t)return;var c=t.querySelector('.cnt');if(n){if(!c){c=h('span',{class:'cnt'});t.appendChild(c);}c.textContent=n;}else if(c)c.remove();document.title=(n?'('+n+') ':'')+'Beheer — '+((data&&data.site&&data.site.name)||'Taxi');}
+
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.6);o.start();o.stop(a.currentTime+.6);}catch(e){}}
+function loadBookings(silent){
+  return api('/api/bookings').then(function(j){
+    var maxId=j.bookings.reduce(function(m,b){return Math.max(m,b.id);},0);
+    if(lastMaxId!==null&&maxId>lastMaxId){beep();var nb=j.bookings[0];if(window.Notification&&Notification.permission==='granted'){try{new Notification('Nieuwe boeking #'+nb.id,{body:nb.name+' — '+nb.pickup+' → '+nb.destination});}catch(e){}}}
+    lastMaxId=maxId;bookings=j.bookings;updateBadge();if(bkBox)drawBookings();
+  }).catch(function(e){if(!silent&&bkBox){bkBox.innerHTML='';bkBox.appendChild(h('p',{class:'hint',text:'Kon boekingen niet laden: '+e.message}));}});
+}
+function setStatus(b,status,extra){
+  var body={status:status};if(extra)for(var k in extra)body[k]=extra[k];
+  return api('/api/bookings/'+b.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(j){for(var k in j.booking)b[k]=j.booking[k];updateBadge();drawBookings();});
+}
+function bookingCard(b){
+  var priceIn=h('input',{type:'text',value:b.price||'',placeholder:'Prijs, bv. € 85,00'});
+  var noteIn=h('input',{type:'text',value:b.admin_note||'',placeholder:'Interne notitie'});
+  function saveExtra(){return api('/api/bookings/'+b.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:priceIn.value,admin_note:noteIn.value})}).then(function(j){b.price=j.booking.price;b.admin_note=j.booking.admin_note;});}
+  priceIn.addEventListener('change',saveExtra);noteIn.addEventListener('change',saveExtra);
+  var waTo='https://wa.me/'+digitsOnly(b.phone);
+  var acts=h('div',{class:'bk-actions'});
+  if(b.status==='nieuw'||b.status==='geweigerd'){
+    acts.appendChild(h('button',{class:'btn green small',type:'button',text:'✓ Bevestigen + WhatsApp klant',onclick:function(){
+      b.price=priceIn.value;var w=window.open(waTo+'?text='+encodeURIComponent(fill(data.booking&&data.booking.confirm_template,b)),'_blank');
+      setStatus(b,'bevestigd',{price:priceIn.value,admin_note:noteIn.value}).catch(function(e){alert(e.message);});}}));
+  }
+  if(b.status==='nieuw')acts.appendChild(h('button',{class:'btn red small',type:'button',text:'Weigeren',onclick:function(){if(confirm('Boeking #'+b.id+' weigeren?')){var t='Hallo '+b.name+', helaas kunnen wij uw rit op '+fmtDate(b.ride_date)+' om '+b.ride_time+' niet uitvoeren. Excuses voor het ongemak.';window.open(waTo+'?text='+encodeURIComponent(t),'_blank');setStatus(b,'geweigerd');}}}));
+  if(b.status==='bevestigd'){acts.appendChild(h('button',{class:'btn secondary small',type:'button',text:'Rit afgerond',onclick:function(){setStatus(b,'afgerond');}}));acts.appendChild(h('button',{class:'btn red small',type:'button',text:'Annuleren',onclick:function(){if(confirm('Rit annuleren?'))setStatus(b,'geannuleerd');}}));}
+  if(b.status!=='nieuw'&&b.status!=='bevestigd')acts.appendChild(h('button',{class:'btn secondary small',type:'button',text:'Terug naar nieuw',onclick:function(){setStatus(b,'nieuw');}}));
+  acts.appendChild(h('a',{class:'btn secondary small',href:'tel:'+String(b.phone).replace(/[^\d+]/g,''),text:'📞 Bellen'}));
+  acts.appendChild(h('a',{class:'btn secondary small',href:waTo,target:'_blank',rel:'noopener',text:'💬 WhatsApp'}));
+  if(b.email)acts.appendChild(h('a',{class:'btn secondary small',href:'mailto:'+b.email,text:'✉️ Mail'}));
+  var rows=h('dl',{class:'bk-rows'});
+  [['Van',b.pickup],['Naar',b.destination],['Passagiers',b.passengers||1],['Telefoon',b.phone],['E-mail',b.email],['Opmerking',b.notes]].forEach(function(r){if(r[1]){rows.appendChild(h('dt',{text:r[0]}));rows.appendChild(h('dd',{text:String(r[1])}));}});
+  return h('div',{class:'bk '+b.status},
+    h('div',{class:'bk-head'},h('div',null,h('div',{class:'bk-when',text:fmtDate(b.ride_date)+' · '+(b.ride_time||'')}),h('h3',{text:'#'+b.id+' '+b.name})),h('span',{class:'chip '+b.status,text:b.status})),
+    rows,grid(h('div',{class:'field'},h('label',{text:'Prijs'}),priceIn),h('div',{class:'field'},h('label',{text:'Notitie'}),noteIn)),
+    acts,h('p',{class:'bk-meta',text:'Aangevraagd '+ago(b.created_at)}));
+}
+function drawBookings(){
+  bkBox.innerHTML='';
+  var counts={};bookings.forEach(function(b){counts[b.status]=(counts[b.status]||0)+1;});
+  var f=h('div',{class:'bk-filters'});
+  [['nieuw','Nieuw'],['bevestigd','Bevestigd'],['afgerond','Afgerond'],['geweigerd','Geweigerd'],['geannuleerd','Geannuleerd'],['alle','Alle']].forEach(function(x){
+    var n=x[0]==='alle'?bookings.length:(counts[x[0]]||0);
+    f.appendChild(h('button',{type:'button',class:'tab-btn'+(bkFilter===x[0]?' active':''),text:x[1]+' ('+n+')',onclick:function(){bkFilter=x[0];drawBookings();}}));});
+  bkBox.appendChild(f);
+  var list=bookings.filter(function(b){return bkFilter==='alle'||b.status===bkFilter;});
+  if(bkFilter==='bevestigd')list=list.slice().sort(function(a,b){return (a.ride_date+a.ride_time).localeCompare(b.ride_date+b.ride_time);});
+  if(!list.length)bkBox.appendChild(h('p',{class:'hint',text:'Geen boekingen in deze lijst.'}));
+  list.forEach(function(b){bkBox.appendChild(bookingCard(b));});
+}
+function notifyCard(){
+  var kids=[];
+  if(NOTIFY.ntfy){kids.push(h('div',{class:'info',html:'📲 <b>Melding op je gsm:</b> installeer de gratis app <b>ntfy</b> (App Store / Play Store), tik op <b>+</b> en abonneer op dit topic:<br><code style="user-select:all"></code><br>Je krijgt dan meteen een melding bij elke nieuwe boeking.'}));kids[0].querySelector('code').textContent=NOTIFY.ntfy.split('/').pop();}
+  else kids.push(h('div',{class:'banner',text:'Pushmeldingen zijn nog niet ingesteld (NTFY_TOPIC).'}));
+  var test=h('button',{class:'btn secondary small',type:'button',text:'Testmelding sturen',onclick:function(){test.disabled=true;api('/api/test-notify',{method:'POST'}).then(function(){test.textContent='Verstuurd ✓';}).catch(function(e){test.textContent=e.message;}).then(function(){test.disabled=false;});}});
+  var browser=h('button',{class:'btn secondary small',type:'button',text:'Meldingen in deze browser aanzetten',onclick:function(){if(window.Notification)Notification.requestPermission().then(function(p){browser.textContent=p==='granted'?'Browsermeldingen aan ✓':'Geweigerd door browser';});}});
+  if(!NOTIFY.db)kids.push(h('div',{class:'banner',text:'Let op: geen database gekoppeld (DATABASE_URL). Boekingen worden dan niet blijvend bewaard.'}));
+  return card('Meldingen','Zo mis je geen enkele boeking.',kids,h('div',{class:'bk-actions'},test,browser));
+}
+function dashboard(){
+  dashBox=h('div',null,h('p',{class:'hint',text:'Tellers laden…'}));
+  function load(){api('/api/stats').then(function(s){
+    dashBox.innerHTML='';var v=s.visitors,bk=s.bookings.byStatus||{};
+    function st(n,l,hl){return h('div',{class:'stat'+(hl?' hl':'')},h('b',{text:String(n)}),h('span',{text:l}));}
+    dashBox.appendChild(h('div',{class:'card'},h('h2',{text:'Boekingen'}),h('p',{class:'hint',text:'Overzicht van alle online aanvragen.'}),
+      h('div',{class:'stats-grid'},st(bk.nieuw||0,'Te bevestigen',(bk.nieuw||0)>0),st(s.bookings.today,'Vandaag binnen'),st(bk.bevestigd||0,'Bevestigd'),st(bk.afgerond||0,'Afgerond'),st(s.bookings.total,'Totaal'))));
+    var max=Math.max.apply(null,v.days.map(function(d){return d.views;}).concat([1]));
+    var chart=h('div',{class:'chart'});v.days.forEach(function(d){chart.appendChild(h('div',{class:'bar',style:'height:'+Math.round(d.views/max*100)+'%','data-t':fmtDate(d.day)+': '+d.views+' weergaven, '+d.uniques+' bezoekers'}));});
+    dashBox.appendChild(h('div',{class:'card'},h('h2',{text:'Bezoekersteller'}),h('p',{class:'hint',text:'Unieke bezoekers per dag en het aantal paginaweergaven.'}),
+      h('div',{class:'stats-grid'},st(v.today.uniques,'Bezoekers vandaag',true),st(v.week.uniques,'Laatste 7 dagen'),st(v.month.uniques,'Laatste 30 dagen'),st(v.total.uniques,'Totaal bezoekers'),st(v.total.views,'Totaal weergaven')),
+      h('p',{class:'hint',style:'margin:8px 0 0',text:'Weergaven per dag — laatste 30 dagen'}),chart,h('div',{class:'chart-x'},h('span',{text:fmtDate(v.days[0].day)}),h('span',{text:'vandaag'}))));
+  }).catch(function(e){dashBox.innerHTML='';dashBox.appendChild(h('div',{class:'banner',text:'Tellers konden niet laden: '+e.message}));});}
+  load();setInterval(load,60000);
+  return [dashBox,notifyCard()];
+}
+
 var TABS=[
+ ['dashboard','Dashboard',function(){return dashboard();}],
+ ['boekingen','Boekingen',function(){bkBox=h('div',null,h('p',{class:'hint',text:'Boekingen laden…'}));data.booking=data.booking||{};return [h('div',{class:'card'},h('h2',{text:'Boekingen'}),h('p',{class:'hint',text:'Bevestig een aanvraag: de klant krijgt een kant-en-klaar WhatsApp-bericht. Deze lijst ververst elke 30 seconden.'}),bkBox),
+   card('Boekingsformulier op de site',null,toggle('Online boeken tonen op de site','booking.enabled'),text('Bovenschrift','booking.eyebrow'),text('Titel','booking.heading'),text('Intro','booking.intro',{area:true}),text('Bedankt-bericht na verzenden','booking.success',{area:true}),text('Bevestigingsbericht naar klant (WhatsApp)','booking.confirm_template',{area:true,rows:6,help:'Gebruik: {naam} {datum} {uur} {ophaal} {bestemming} {prijs}'}),text('Server-adres (niet wijzigen)','booking.api_url'))];}],
  ['algemeen','Algemeen',function(){return [card('Bedrijfsgegevens','Naam, slogan en algemene info die overal op de site verschijnt.',
    text('Bedrijfsnaam','site.name'),
    grid(text('Logo deel 1','site.wordmark_start'),text('Logo midden (accent)','site.wordmark_mid')),
@@ -222,10 +340,11 @@ function build(){
     h('div',{class:'right'},h('a',{href:SITE_URL,target:'_blank',rel:'noopener',text:'Bekijk site ↗'}),h('a',{href:'/logout',class:'btn secondary small',text:'Uitloggen'}))));
   app.appendChild(h('div',{class:'wrap'},CONFIG_OK?null:h('div',{class:'banner',html:'Opslaan werkt pas als <code>GITHUB_TOKEN</code> in Render is ingesteld.'}),tabs,panels));
   app.appendChild(h('div',{class:'savebar'},status,prevBtn,saveBtn));
-  activate((location.hash||'#algemeen').slice(1));
+  activate((location.hash||'#dashboard').slice(1));
+  loadBookings();setInterval(function(){loadBookings(true);},30000);
 }
 function activate(id){
-  if(!TABS.some(function(t){return t[0]===id;}))id='algemeen';
+  if(!TABS.some(function(t){return t[0]===id;}))id='dashboard';
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
   document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===id);});
   history.replaceState(null,'','#'+id);
@@ -251,7 +370,7 @@ window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();
 
 app.appendChild(h('div',{class:'login'},h('p',{class:'hint',text:'Inhoud laden…'})));
 fetch('/api/content').then(function(r){if(r.status===401){location.reload();throw 0;}return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});})
- .then(function(j){data=j;['site','theme','contact','contact_section','hero','services_meta','usps_meta','reviews','fares_meta','seo'].forEach(function(k){data[k]=data[k]||{};});build();})
+ .then(function(j){data=j;['site','theme','contact','contact_section','hero','services_meta','usps_meta','reviews','fares_meta','booking','seo'].forEach(function(k){data[k]=data[k]||{};});build();})
  .catch(function(e){if(e)app.innerHTML='<div class="login"><div class="card"><h2>Kon inhoud niet laden</h2><p class="hint"></p><a class="btn" href="/logout">Opnieuw inloggen</a></div></div>';if(e)app.querySelector('.hint').textContent=e.message||String(e);});
 })();
 </script>

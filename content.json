@@ -168,6 +168,15 @@
       "featured": false
     }
   ],
+  "booking": {
+    "enabled": true,
+    "eyebrow": "Online boeken",
+    "heading": "Reserveer uw rit",
+    "intro": "Vul het formulier in. Wij bevestigen uw rit zo snel mogelijk via WhatsApp of telefoon.",
+    "success": "Bedankt! Uw aanvraag is goed ontvangen. Wij bevestigen uw rit zo snel mogelijk.",
+    "confirm_template": "Hallo {naam}, uw rit met Taxi Antwerp is bevestigd ✅\n📅 {datum} om {uur}\n📍 {ophaal} → {bestemming}\n{prijs}\nTot dan!",
+    "api_url": "https://taxi-antwerpp-beheer.onrender.com"
+  },
   "seo": {
     "meta_title": "Taxi Antwerp - Taxi & Luchthaventransfers Antwerpen",
     "meta_description": "Premium taxiservice in Antwerpen en omgeving. Vaste tarieven voor luchthaventransfers naar Zaventem, Charleroi, Schiphol en Düsseldorf. Comfortabel, betrouwbaar en discreet.",

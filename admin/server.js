@@ -7,6 +7,10 @@
 //   GITHUB_BRANCH   standaard: main
 //   SITE_URL        link "Bekijk site"
 //   SESSION_SECRET  optioneel
+//   DATABASE_URL    Neon Postgres (boekingen + bezoekersteller)
+//   NTFY_TOPIC      pushmelding bij nieuwe boeking (app "ntfy", abonneer op dit topic)
+//   RESEND_API_KEY + NOTIFY_EMAIL  optioneel: e-mail bij nieuwe boeking
+//   ADMIN_URL       link in meldingen, bv. https://taxi-antwerpp-beheer.onrender.com
 'use strict';
 
 const http = require('http');
@@ -14,6 +18,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { render, ICON_NAMES } = require('../render.js');
+const store = require('./store.js');
 
 const PORT = process.env.PORT || 10000;
 const USER = process.env.ADMIN_USER || 'admin';
@@ -25,6 +30,12 @@ const SITE_URL = process.env.SITE_URL || '/';
 const SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('ta|' + PASS + '|' + TOKEN).digest('hex');
 const LOCAL_DIR = process.env.LOCAL_CONTENT_DIR || ''; // alleen voor lokaal testen, zonder GitHub
 const SESSION_HOURS = 12;
+const NTFY_TOPIC = process.env.NTFY_TOPIC || '';
+const NTFY_SERVER = (process.env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/$/, '');
+const RESEND_KEY = process.env.RESEND_API_KEY || '';
+const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || '';
+const MAIL_FROM = process.env.MAIL_FROM || 'Taxi Antwerp <onboarding@resend.dev>';
+const ADMIN_URL = process.env.ADMIN_URL || '';
 
 const ADMIN_HTML = fs.readFileSync(path.join(__dirname, 'admin.html'), 'utf8');
 
@@ -150,6 +161,12 @@ function clean(c) {
       if (o.google_link && !/^https?:\/\//i.test(o.google_link)) o.google_link = '';
       return o;
     })(),
+    booking: (() => {
+      const b = c.booking || {};
+      const o = { enabled: !!b.enabled, ...obj(b, ['eyebrow', 'heading', 'intro', 'success', 'confirm_template', 'api_url'], 1500) };
+      if (o.api_url && !/^https?:\/\//i.test(o.api_url)) o.api_url = '';
+      return o;
+    })(),
     fares_meta: obj(c.fares_meta, ['eyebrow', 'heading', 'intro', 'note', 'cta_text']),
     fares: list(c.fares, 20).map((f) => ({ destination: str(f.destination, 120), airport: str(f.airport, 120), price: str(f.price, 40), featured: !!f.featured })),
     seo: (() => {
@@ -159,6 +176,74 @@ function clean(c) {
     })()
   };
 }
+
+
+// ---------- meldingen ----------
+function bookingText(b) {
+  return [
+    `👤 ${b.name}  📞 ${b.phone}`,
+    `📍 ${b.pickup} → ${b.destination}`,
+    `📅 ${b.ride_date || '-'} om ${b.ride_time || '-'}  👥 ${b.passengers || 1}`,
+    b.price ? `💶 ${b.price}` : '',
+    b.notes ? `📝 ${b.notes}` : ''
+  ].filter(Boolean).join('\n');
+}
+async function notifyNewBooking(b) {
+  const jobs = [];
+  if (NTFY_TOPIC) {
+    const headers = { Title: `Nieuwe boeking #${b.id}`, Priority: 'high', Tags: 'taxi' };
+    if (ADMIN_URL) headers.Click = ADMIN_URL.replace(/\/?$/, '/') + '#boekingen';
+    // ntfy headers moeten ASCII zijn
+    headers.Title = headers.Title.normalize('NFKD').replace(/[^\x20-\x7e]/g, '');
+    jobs.push(fetch(`${NTFY_SERVER}/${encodeURIComponent(NTFY_TOPIC)}`, { method: 'POST', headers, body: bookingText(b) }));
+  }
+  if (RESEND_KEY && NOTIFY_EMAIL) {
+    jobs.push(fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: MAIL_FROM, to: NOTIFY_EMAIL.split(',').map((x) => x.trim()), subject: `Nieuwe taxiboeking #${b.id} — ${b.ride_date || ''} ${b.ride_time || ''}`, text: bookingText(b) + (ADMIN_URL ? `\n\nBevestigen: ${ADMIN_URL}#boekingen` : '') })
+    }));
+  }
+  const res = await Promise.allSettled(jobs);
+  res.forEach((r) => { if (r.status === 'rejected') console.error('Melding mislukt:', r.reason); });
+}
+
+// ---------- publieke boeking ----------
+const bookLimits = new Map();
+function bookLimited(ip) {
+  const now = Date.now();
+  const list = (bookLimits.get(ip) || []).filter((t) => now - t < 3600e3);
+  bookLimits.set(ip, list);
+  if (list.length >= 6) return true;
+  list.push(now); return false;
+}
+function cleanBooking(b) {
+  const t = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
+  const out = {
+    name: t(b.name, 120), phone: t(b.phone, 40), email: t(b.email, 160),
+    pickup: t(b.pickup, 250), destination: t(b.destination, 250),
+    ride_date: t(b.ride_date, 20), ride_time: t(b.ride_time, 10),
+    passengers: Math.max(1, Math.min(16, parseInt(b.passengers, 10) || 1)),
+    notes: String(b.notes == null ? '' : b.notes).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 1000),
+    price: t(b.price, 40)
+  };
+  const errs = [];
+  if (out.name.length < 2) errs.push('naam');
+  if (!/^[+\d][\d\s()./-]{6,}$/.test(out.phone)) errs.push('telefoonnummer');
+  if (out.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(out.email)) errs.push('e-mailadres');
+  if (out.pickup.length < 3) errs.push('ophaaladres');
+  if (out.destination.length < 2) errs.push('bestemming');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(out.ride_date)) errs.push('datum');
+  if (!/^\d{2}:\d{2}$/.test(out.ride_time)) errs.push('uur');
+  return { out, errs };
+}
+function cors(res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+const json = (res, code, obj, extra) => send(res, code, JSON.stringify(obj), 'application/json; charset=utf-8', extra);
 
 // ---------- HTTP ----------
 function send(res, code, body, type = 'text/html; charset=utf-8', extra = {}) {
@@ -177,13 +262,15 @@ function readBody(req, limit = 512 * 1024) {
   });
 }
 function page(file) {
+  const loggedIn = file === 'admin';
   const vals = {
     __SITE_URL__: JSON.stringify(SITE_URL).replace(/</g, '\\u003c'),
     __VIEW__: JSON.stringify(file),
     __ICONS__: JSON.stringify(ICON_NAMES),
-    __CONFIG_OK__: JSON.stringify(!!(PASS.length >= 8 && ((TOKEN && REPO) || LOCAL_DIR)))
+    __CONFIG_OK__: JSON.stringify(!!(PASS.length >= 8 && ((TOKEN && REPO) || LOCAL_DIR))),
+    __NOTIFY__: JSON.stringify({ ntfy: loggedIn && NTFY_TOPIC ? `${NTFY_SERVER}/${NTFY_TOPIC}` : '', email: !!(RESEND_KEY && NOTIFY_EMAIL), db: store.usingDb() }).replace(/</g, '\\u003c')
   };
-  return ADMIN_HTML.replace(/__(SITE_URL|VIEW|ICONS|CONFIG_OK)__/g, (m) => vals[m]);
+  return ADMIN_HTML.replace(/__(SITE_URL|VIEW|ICONS|CONFIG_OK|NOTIFY)__/g, (m) => vals[m]);
 }
 const isSecure = (req) => (req.headers['x-forwarded-proto'] || '').includes('https');
 
@@ -192,6 +279,61 @@ const server = http.createServer(async (req, res) => {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   try {
     if (url.pathname === '/healthz') return send(res, 200, 'ok', 'text/plain');
+
+    // ----- publiek (vanaf de website) -----
+    if (url.pathname.startsWith('/api/public/')) {
+      cors(res);
+      if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
+    }
+    if (url.pathname === '/api/public/health') {
+      try { return json(res, 200, { ok: true, ...(await store.health()) }); }
+      catch (e) { return json(res, 200, { ok: false, db: 'fout', error: e.message.slice(0, 200) }); }
+    }
+    if (url.pathname === '/api/public/hit' && req.method === 'POST') {
+      let b = {}; try { b = JSON.parse(await readBody(req, 2048) || '{}'); } catch {}
+      if (!/bot|crawl|spider|preview|facebookexternalhit|whatsapp/i.test(req.headers['user-agent'] || '')) {
+        store.hit(b.p, !!b.u).catch((e) => console.error('hit', e.message));
+      }
+      res.writeHead(204); return res.end();
+    }
+    if (url.pathname === '/api/public/book' && req.method === 'POST') {
+      let b; try { b = JSON.parse(await readBody(req, 16 * 1024) || '{}'); } catch { return json(res, 400, { error: 'Ongeldige aanvraag.' }); }
+      if (b.website) return json(res, 200, { ok: true }); // honeypot
+      if (bookLimited(ip)) return json(res, 429, { error: 'Te veel aanvragen. Bel of WhatsApp ons gerust.' });
+      const { out, errs } = cleanBooking(b);
+      if (errs.length) return json(res, 400, { error: 'Controleer: ' + errs.join(', ') + '.' });
+      const saved = await store.addBooking(out);
+      notifyNewBooking(saved).catch((e) => console.error(e));
+      return json(res, 200, { ok: true, id: saved.id });
+    }
+
+    // ----- beheer: boekingen & statistieken -----
+    if (url.pathname === '/api/bookings' && req.method === 'GET') {
+      if (!validSession(req)) return json(res, 401, { error: 'Niet ingelogd.' });
+      return json(res, 200, { bookings: await store.listBookings(), storage: store.usingDb() ? 'db' : 'file' });
+    }
+    const bm = /^\/api\/bookings\/(\d+)$/.exec(url.pathname);
+    if (bm && req.method === 'POST') {
+      if (!validSession(req)) return json(res, 401, { error: 'Niet ingelogd.' });
+      if ((req.headers['content-type'] || '').indexOf('application/json') !== 0) return json(res, 400, {});
+      const b = JSON.parse(await readBody(req, 8192) || '{}');
+      const f = {};
+      if (['nieuw', 'bevestigd', 'geweigerd', 'afgerond', 'geannuleerd'].includes(b.status)) f.status = b.status;
+      if (typeof b.admin_note === 'string') f.admin_note = b.admin_note.slice(0, 1000);
+      if (typeof b.price === 'string') f.price = b.price.slice(0, 40);
+      const row = await store.updateBooking(Number(bm[1]), f);
+      return row ? json(res, 200, { ok: true, booking: row }) : json(res, 404, { error: 'Niet gevonden.' });
+    }
+    if (url.pathname === '/api/stats' && req.method === 'GET') {
+      if (!validSession(req)) return json(res, 401, { error: 'Niet ingelogd.' });
+      return json(res, 200, await store.stats());
+    }
+    if (url.pathname === '/api/test-notify' && req.method === 'POST') {
+      if (!validSession(req)) return json(res, 401, { error: 'Niet ingelogd.' });
+      if (!NTFY_TOPIC && !(RESEND_KEY && NOTIFY_EMAIL)) return json(res, 400, { error: 'Geen melding ingesteld (NTFY_TOPIC).' });
+      await notifyNewBooking({ id: 'TEST', name: 'Testklant', phone: '+32 400 00 00 00', pickup: 'Meir 1, Antwerpen', destination: 'Brussels Airport', ride_date: 'vandaag', ride_time: '12:00', passengers: 1 });
+      return json(res, 200, { ok: true });
+    }
 
     if (url.pathname === '/login' && req.method === 'POST') {
       if (tooMany(ip)) return send(res, 429, JSON.stringify({ error: 'Te veel pogingen. Probeer over 15 minuten opnieuw.' }), 'application/json');
@@ -240,4 +382,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+store.init().catch((e) => console.error('DB init:', e.message));
 server.listen(PORT, () => console.log(`Beheer draait op poort ${PORT}`));

@@ -51,9 +51,12 @@ function render(c) {
     <span>${esc(site.wordmark_start)}<span class="logo-at">${esc(site.wordmark_mid)}</span>${esc(site.wordmark_end)}</span>
   </span>`;
 
+  const bk = c.booking || {};
+  const bookingOn = bk.enabled && /^https?:\/\//i.test(bk.api_url || '');
   const nav = `<a href="#home">Home</a>
       <a href="#diensten">Diensten</a>
       <a href="#tarieven">Tarieven</a>
+      ${bookingOn ? '<a href="#boeken">Boeken</a>' : ''}
       <a href="#contact">Contact</a>`;
 
   const ld = {
@@ -153,7 +156,7 @@ ${arr(c.stats).map((s) => `          <div><dt>${esc(s.value)}</dt><dd>${esc(s.la
 ${arr(hero.steps).map((s, i) => `          <li><span class="step-num">${i + 1}</span><span>${esc(s)}</span></li>`).join('\n')}
         </ol>
         <a class="btn btn-primary btn-block" ${waAttr}>${icon('whatsapp')} Start boeking via WhatsApp</a>
-        <a class="link-quiet" href="#tarieven">Bekijk eerst de tarieven ${icon('arrow')}</a>
+        ${bookingOn ? `<a class="link-quiet" href="#boeken">Liever online boeken? ${icon('arrow')}</a>` : `<a class="link-quiet" href="#tarieven">Bekijk eerst de tarieven ${icon('arrow')}</a>`}
       </div>
     </div>
   </section>
@@ -247,7 +250,37 @@ ${arr(c.fares).map((f) => `        <div class="fare${f.featured ? ' featured' : 
     </div>
   </section>
 
-  <!-- Contact -->
+${bookingOn ? `  <!-- Boeken -->
+  <section class="section band" id="boeken">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">${esc(bk.eyebrow)}</p>
+        <h2>${esc(bk.heading)}</h2>
+        <p class="section-intro">${esc(bk.intro)}</p>
+      </div>
+      <form class="book-form" id="book-form" data-ok="${esc(bk.success)}" data-api="${esc(String(bk.api_url).replace(/\/$/, ''))}" data-wa="${esc(digits(ct.whatsapp_number))}" novalidate>
+        <div class="bf-grid">
+          <label class="bf-field"><span>Naam *</span><input name="name" autocomplete="name" required maxlength="120"></label>
+          <label class="bf-field"><span>Telefoon *</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+32 4.. .. .. .." maxlength="40"></label>
+          <label class="bf-field bf-full"><span>E-mail (optioneel)</span><input name="email" type="email" autocomplete="email" maxlength="160"></label>
+          <label class="bf-field bf-full"><span>Ophaaladres *</span><input name="pickup" required autocomplete="street-address" placeholder="Straat, nummer, gemeente" maxlength="250"></label>
+          <label class="bf-field bf-full"><span>Bestemming *</span><input name="destination" required list="bf-dest" placeholder="Adres of luchthaven" maxlength="250">
+            <datalist id="bf-dest">${arr(c.fares).map((f) => `<option value="${esc(f.destination)} — ${esc(f.airport)}" data-price="${esc(f.price)}"></option>`).join('')}</datalist></label>
+          <label class="bf-field"><span>Datum *</span><input name="ride_date" type="date" required></label>
+          <label class="bf-field"><span>Uur *</span><input name="ride_time" type="time" required></label>
+          <label class="bf-field"><span>Passagiers</span><select name="passengers">${[1,2,3,4,5,6,7,8].map((n) => `<option>${n}</option>`).join('')}</select></label>
+          <div class="bf-price" id="bf-price" hidden></div>
+          <label class="bf-field bf-full"><span>Opmerking (optioneel)</span><textarea name="notes" rows="3" maxlength="1000" placeholder="Bv. vluchtnummer, bagage, kinderzitje"></textarea></label>
+          <label class="bf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="bf-privacy">Uw gegevens worden enkel gebruikt om uw rit te regelen.</p>
+        <button class="btn btn-primary btn-block bf-submit" type="submit">Boeking aanvragen</button>
+        <p class="bf-msg" id="bf-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+` : ''}  <!-- Contact -->
   <section class="section" id="contact">
     <div class="container">
       <div class="contact-box">
@@ -315,7 +348,7 @@ ${arr(c.fares).map((f) => `        <div class="fare${f.featured ? ' featured' : 
   ${icon('whatsapp')}<span class="fab-label">Boek nu</span>
 </a>
 
-<script src="assets/js/main.js" defer></script>
+${bookingOn || (c.booking || {}).api_url ? `<script>window.TA_API=${JSON.stringify(String((c.booking || {}).api_url || "").replace(/\/$/, "")).replace(/</g, "\\u003c")};</script>\n` : ""}<script src="assets/js/main.js" defer></script>
 </body>
 </html>
 `;
