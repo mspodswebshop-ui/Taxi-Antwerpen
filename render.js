@@ -199,52 +199,7 @@ ${arr(c.usps).map((u) => `        <div class="usp">
     </div>
   </section>
 
-${(() => {
-  const r = c.reviews || {};
-  const items = arr(r.items).filter((x) => x && x.text && x.name).slice(0, 20);
-  if (!r.enabled || !(r.embed || r.google_link || r.rating || items.length)) return '';
-  const link = /^https?:\/\//i.test(r.google_link || '') ? r.google_link : '';
-  const score = parseFloat(String(r.rating || '').replace(',', '.'));
-  const stars = isFinite(score) ? Math.max(0, Math.min(5, Math.round(score))) : 0;
-  return `  <!-- Reviews -->
-  <section class="section" id="reviews">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">${esc(r.eyebrow)}</p>
-        <h2>${esc(r.heading)}</h2>
-        ${r.intro ? `<p class="section-intro">${esc(r.intro)}</p>` : ''}
-      </div>
-      ${!r.rating && r.count ? `<div class="g-rating">
-        <span class="g-logo">${ICONS.google}</span>
-        <span class="g-score">${esc(r.count)}</span>
-        <span class="g-count">reviews op Google</span>
-      </div>` : ''}
-      ${r.rating ? `<div class="g-rating">
-        <span class="g-logo">${ICONS.google}</span>
-        <span class="g-score">${esc(r.rating)}</span>
-        <span class="g-stars" aria-label="${stars} van 5 sterren">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></span>
-        ${r.count ? `<span class="g-count">${esc(r.count)} reviews op Google</span>` : ''}
-      </div>` : ''}
-      ${items.length ? `<div class="rv-slider" data-slider>
-        <div class="rv-track" tabindex="0" aria-label="Reviews van klanten">
-${items.map((it) => { const n = Math.max(1, Math.min(5, Math.round(Number(String(it.rating || 5).replace(',', '.')) || 5))); return `          <figure class="rv-card">
-            <div class="rv-top"><span class="rv-avatar" aria-hidden="true">${esc(String(it.name).trim().charAt(0).toUpperCase())}</span><span class="rv-who"><b>${esc(it.name)}</b>${it.date ? `<small>${esc(it.date)}</small>` : ''}</span><span class="rv-g">${ICONS.google}</span></div>
-            <div class="rv-stars" aria-label="${n} van 5 sterren">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></div>
-            <blockquote>${esc(it.text)}</blockquote>
-          </figure>`; }).join('\n')}
-        </div>
-        <div class="rv-nav">
-          <button type="button" class="rv-btn" data-dir="-1" aria-label="Vorige review">‹</button>
-          <div class="rv-dots" aria-hidden="true"></div>
-          <button type="button" class="rv-btn" data-dir="1" aria-label="Volgende review">›</button>
-        </div>
-      </div>` : ''}
-      ${r.embed ? `<div class="reviews-embed">${r.embed}</div>` : ''}
-      ${link ? `<div class="reviews-cta"><a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener">${ICONS.google} Bekijk of schrijf een review op Google</a></div>` : ''}
-    </div>
-  </section>
-`;
-})()}
+
   <!-- Tarieven -->
   <section class="section" id="tarieven">
     <div class="container">
@@ -300,7 +255,53 @@ ${bookingOn ? `  <!-- Boeken -->
     </div>
   </section>
 
-` : ''}  <!-- Contact -->
+` : ''}${(() => {
+  const r = c.reviews || {};
+  const items = arr(r.items).filter((x) => x && x.text && x.name).slice(0, 20);
+  if (!r.enabled || !(r.embed || r.google_link || r.rating || items.length)) return '';
+  const link = /^https?:\/\//i.test(r.google_link || '') ? r.google_link : '';
+  const score = parseFloat(String(r.rating || '').replace(',', '.'));
+  const stars = isFinite(score) ? Math.max(0, Math.min(5, Math.round(score))) : 0;
+  return `  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">${esc(r.eyebrow)}</p>
+        <h2>${esc(r.heading)}</h2>
+        ${r.intro ? `<p class="section-intro">${esc(r.intro)}</p>` : ''}
+      </div>
+      ${!r.rating && r.count ? `<div class="g-rating">
+        <span class="g-logo">${ICONS.google}</span>
+        <span class="g-score">${esc(r.count)}</span>
+        <span class="g-count">reviews op Google</span>
+      </div>` : ''}
+      ${r.rating ? `<div class="g-rating">
+        <span class="g-logo">${ICONS.google}</span>
+        <span class="g-score">${esc(r.rating)}</span>
+        <span class="g-stars" aria-label="${stars} van 5 sterren">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></span>
+        ${r.count ? `<span class="g-count">${esc(r.count)} reviews op Google</span>` : ''}
+      </div>` : ''}
+      ${items.length ? `<div class="rv-slider" data-slider>
+        <div class="rv-track" tabindex="0" aria-label="Reviews van klanten">
+${items.map((it) => { const n = Math.max(1, Math.min(5, Math.round(Number(String(it.rating || 5).replace(',', '.')) || 5))); return `          <figure class="rv-card">
+            <div class="rv-top"><span class="rv-avatar" aria-hidden="true">${esc(String(it.name).trim().charAt(0).toUpperCase())}</span><span class="rv-who"><b>${esc(it.name)}</b>${it.date ? `<small>${esc(it.date)}</small>` : ''}</span><span class="rv-g">${ICONS.google}</span></div>
+            <div class="rv-stars" aria-label="${n} van 5 sterren">${'★'.repeat(n)}<span>${'★'.repeat(5 - n)}</span></div>
+            <blockquote>${esc(it.text)}</blockquote>
+          </figure>`; }).join('\n')}
+        </div>
+        <div class="rv-nav">
+          <button type="button" class="rv-btn" data-dir="-1" aria-label="Vorige review">‹</button>
+          <div class="rv-dots" aria-hidden="true"></div>
+          <button type="button" class="rv-btn" data-dir="1" aria-label="Volgende review">›</button>
+        </div>
+      </div>` : ''}
+      ${r.embed ? `<div class="reviews-embed">${r.embed}</div>` : ''}
+      ${link ? `<div class="reviews-cta"><a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener">${ICONS.google} Bekijk of schrijf een review op Google</a></div>` : ''}
+    </div>
+  </section>
+`;
+})()}
+  <!-- Contact -->
   <section class="section" id="contact">
     <div class="container">
       <div class="contact-box">
