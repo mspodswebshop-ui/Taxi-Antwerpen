@@ -257,3 +257,36 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hero-title{font-size:1.8rem}
   .stats dt{font-size:1.1rem}
 }
+
+/* ===== Fix: nooit breder dan het scherm ===== */
+.hero-inner,.contact-grid,.grid-3,.grid-4,.fares,.footer-inner{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1025px){
+  .hero-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .contact-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .fares,.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:861px){
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-inner{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+}
+@media (min-width:561px) and (max-width:1024px){
+  .fares,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:561px) and (max-width:860px){
+  .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hero-inner>*,.contact-grid>*{min-width:0}
+.hero-title,.section-head h2,.contact-box h2{overflow-wrap:break-word;hyphens:auto}
+
+/* ===== Alle WhatsApp-knoppen groen ===== */
+a.btn[href*="wa.me"]{background:var(--whatsapp,#25d366);color:#fff;border-color:transparent}
+a.btn[href*="wa.me"]:hover{background:var(--whatsapp,#25d366);filter:brightness(.93);box-shadow:0 12px 28px -10px rgba(37,211,102,.6)}
+
+@media (max-width:560px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%;white-space:normal;text-align:center}
+  .fares-cta .btn,.nav-mobile .btn{width:100%;white-space:normal}
+  .stats{flex-wrap:wrap}
+  .stats>div{flex:1 1 0;min-width:0}
+  .fab{bottom:20px}
+}
