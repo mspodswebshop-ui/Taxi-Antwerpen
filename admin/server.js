@@ -144,6 +144,12 @@ function clean(c) {
     })),
     usps_meta: obj(c.usps_meta, ['eyebrow', 'heading']),
     usps: list(c.usps, 12).map((u) => ({ icon: ICON_NAMES.includes(u.icon) ? u.icon : 'star', title: str(u.title, 200), description: str(u.description) })),
+    reviews: (() => {
+      const r = c.reviews || {};
+      const o = { enabled: !!r.enabled, ...obj(r, ['eyebrow', 'heading', 'intro', 'google_link', 'rating', 'count'], 500), embed: str(r.embed, 20000) };
+      if (o.google_link && !/^https?:\/\//i.test(o.google_link)) o.google_link = '';
+      return o;
+    })(),
     fares_meta: obj(c.fares_meta, ['eyebrow', 'heading', 'intro', 'note', 'cta_text']),
     fares: list(c.fares, 20).map((f) => ({ destination: str(f.destination, 120), airport: str(f.airport, 120), price: str(f.price, 40), featured: !!f.featured })),
     seo: (() => {

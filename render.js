@@ -16,6 +16,7 @@ const ICONS = {
   phone: `<svg ${S}><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L19 13l2 5v3a1 1 0 0 1-1 1A16 16 0 0 1 4 6a1 1 0 0 1 1-1Z"/></svg>`,
   arrow: `<svg ${S}><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
   check: `<svg ${S}><path d="m5 12 4.5 4.5L19 7"/></svg>`,
+  google: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.96 10.96 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>`,
   menu: `<svg class="ic ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
   close: `<svg class="ic ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`
 };
@@ -194,6 +195,32 @@ ${arr(c.usps).map((u) => `        <div class="usp">
     </div>
   </section>
 
+${(() => {
+  const r = c.reviews || {};
+  if (!r.enabled || !(r.embed || r.google_link || r.rating)) return '';
+  const link = /^https?:\/\//i.test(r.google_link || '') ? r.google_link : '';
+  const score = parseFloat(String(r.rating || '').replace(',', '.'));
+  const stars = isFinite(score) ? Math.max(0, Math.min(5, Math.round(score))) : 0;
+  return `  <!-- Reviews -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">${esc(r.eyebrow)}</p>
+        <h2>${esc(r.heading)}</h2>
+        ${r.intro ? `<p class="section-intro">${esc(r.intro)}</p>` : ''}
+      </div>
+      ${r.rating ? `<div class="g-rating">
+        <span class="g-logo">${ICONS.google}</span>
+        <span class="g-score">${esc(r.rating)}</span>
+        <span class="g-stars" aria-label="${stars} van 5 sterren">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></span>
+        ${r.count ? `<span class="g-count">${esc(r.count)} Google-reviews</span>` : ''}
+      </div>` : ''}
+      ${r.embed ? `<div class="reviews-embed">${r.embed}</div>` : ''}
+      ${link ? `<div class="reviews-cta"><a class="btn btn-ghost" href="${esc(link)}" target="_blank" rel="noopener">${ICONS.google} Bekijk of schrijf een review op Google</a></div>` : ''}
+    </div>
+  </section>
+`;
+})()}
   <!-- Tarieven -->
   <section class="section" id="tarieven">
     <div class="container">

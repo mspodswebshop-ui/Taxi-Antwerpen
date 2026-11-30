@@ -170,3 +170,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero .btn-primary,#contact .hero-actions .btn-primary{background:var(--whatsapp,#25d366);color:#fff}
 .hero .btn-primary:hover,#contact .hero-actions .btn-primary:hover{filter:brightness(.93);background:var(--whatsapp,#25d366);box-shadow:0 12px 28px -10px rgba(37,211,102,.6)}
 .fab{background:var(--whatsapp,#25d366)}
+
+/* Google reviews */
+.g-rating{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:28px}
+.g-logo{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.g-logo .ic{width:20px;height:20px}
+.g-score{font-size:1.6rem;font-weight:800}
+.g-stars{color:#fbbc05;font-size:1.2rem;letter-spacing:2px}
+.g-stars span{color:var(--border)}
+.g-count{color:var(--muted);font-size:.92rem}
+.reviews-embed{min-height:40px}
+.reviews-cta{margin-top:28px}
+.reviews-cta .ic{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px}
