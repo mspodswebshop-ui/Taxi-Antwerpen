@@ -214,11 +214,16 @@ ${(() => {
         <h2>${esc(r.heading)}</h2>
         ${r.intro ? `<p class="section-intro">${esc(r.intro)}</p>` : ''}
       </div>
+      ${!r.rating && r.count ? `<div class="g-rating">
+        <span class="g-logo">${ICONS.google}</span>
+        <span class="g-score">${esc(r.count)}</span>
+        <span class="g-count">reviews op Google</span>
+      </div>` : ''}
       ${r.rating ? `<div class="g-rating">
         <span class="g-logo">${ICONS.google}</span>
         <span class="g-score">${esc(r.rating)}</span>
         <span class="g-stars" aria-label="${stars} van 5 sterren">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></span>
-        ${r.count ? `<span class="g-count">${esc(r.count)} Google-reviews</span>` : ''}
+        ${r.count ? `<span class="g-count">${esc(r.count)} reviews op Google</span>` : ''}
       </div>` : ''}
       ${items.length ? `<div class="rv-slider" data-slider>
         <div class="rv-track" tabindex="0" aria-label="Reviews van klanten">
