@@ -169,7 +169,7 @@
     }
   ],
   "booking": {
-    "enabled": true,
+    "enabled": false,
     "eyebrow": "Online boeken",
     "heading": "Reserveer uw rit",
     "intro": "Vul het formulier in. Wij bevestigen uw rit zo snel mogelijk via WhatsApp of telefoon.",

@@ -297,6 +297,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(204); return res.end();
     }
     if (url.pathname === '/api/public/book' && req.method === 'POST') {
+      if (process.env.BOOKINGS_ENABLED !== '1') return json(res, 404, { error: 'Online boeken staat uit.' });
       let b; try { b = JSON.parse(await readBody(req, 16 * 1024) || '{}'); } catch { return json(res, 400, { error: 'Ongeldige aanvraag.' }); }
       if (b.website) return json(res, 200, { ok: true }); // honeypot
       if (bookLimited(ip)) return json(res, 429, { error: 'Te veel aanvragen. Bel of WhatsApp ons gerust.' });
