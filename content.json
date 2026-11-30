@@ -126,15 +126,64 @@
     }
   ],
   "reviews": {
-    "enabled": false,
+    "enabled": true,
     "eyebrow": "Reviews",
     "heading": "Wat onze klanten zeggen",
-    "intro": "Lees de ervaringen van onze klanten op Google.",
-    "google_link": "",
+    "intro": "Echte ervaringen van onze klanten op Google.",
+    "google_link": "https://share.google/3CYCqXh40cEPTedO9",
     "rating": "",
     "count": "",
     "embed": "",
-    "items": []
+    "items": [
+      {
+        "name": "Khouloud Zaher",
+        "rating": 5,
+        "date": "3 maanden geleden",
+        "text": "Accuraat, behulpzaam, betrouwbaar, snel en vriendelijk! Last minute had ik gebeld (omdat de Uber niet is komen opdagen) en gelukkig zijn we op tijd opgehaald en hebben we onze vlucht kunnen halen! Heel erg bedankt, wij waarderen dit en raden Taxi@Antwerpen aan!"
+      },
+      {
+        "name": "Patricia Wynen",
+        "rating": 5,
+        "date": "een maand geleden",
+        "text": "Zeer vlot van Antwerpen groenplaats naar AFAS dome gebracht en terug na de voorstelling. Perfecte communicatie met bedrijf en chauffeur van dienst. We waren beide op het afgesproken uur op de gedeelde lokatie. 🚕🚖"
+      },
+      {
+        "name": "Tom Frerix",
+        "rating": 5,
+        "date": "3 maanden geleden",
+        "text": "Vrijdag vanuit Antwerpen naar huis gebracht door Taxi@Antwerpen. Al onze spullen pasten prima in de ruime auto en de chauffeur was een aardige gast die ons prima naar huis heeft gereden. Erg tevreden."
+      },
+      {
+        "name": "sahra cil",
+        "rating": 5,
+        "date": "3 maanden geleden",
+        "text": "We zaten met lege tank vast en werden vriendelijk geholpen door Ismael en Achraf! Was snel en goed geregeld, waardoor we snel weer door konden. Top service👌🏼"
+      },
+      {
+        "name": "Pauline Vos-Maks",
+        "rating": 5,
+        "date": "een maand geleden",
+        "text": "Bijzonder vriebdelijk, behulpzaam en rekening houden met wagenzieke kinderen door netjes te rijden. Top!"
+      },
+      {
+        "name": "King William",
+        "rating": 5,
+        "date": "2 maanden geleden",
+        "text": "Super goede service , meteen aangekomen . Zijn optijd voor onze vlucht zal vaker hier komen"
+      },
+      {
+        "name": "Reilly van Esch",
+        "rating": 5,
+        "date": "4 maanden geleden",
+        "text": "Snelle service zeer klantvriendelijk strak contact top geregeld als je een taxi nodig hebt zeker bellen"
+      },
+      {
+        "name": "Het Hemelhuis",
+        "rating": 5,
+        "date": "2 maanden geleden",
+        "text": "Snelle reactie, super vriendelijke chauffeur, goede rijstijl"
+      }
+    ]
   },
   "fares_meta": {
     "eyebrow": "Tarieven",
