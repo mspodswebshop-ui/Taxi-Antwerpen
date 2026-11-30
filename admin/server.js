@@ -157,7 +157,8 @@ function clean(c) {
     usps: list(c.usps, 12).map((u) => ({ icon: ICON_NAMES.includes(u.icon) ? u.icon : 'star', title: str(u.title, 200), description: str(u.description) })),
     reviews: (() => {
       const r = c.reviews || {};
-      const o = { enabled: !!r.enabled, ...obj(r, ['eyebrow', 'heading', 'intro', 'google_link', 'rating', 'count'], 500), embed: str(r.embed, 20000) };
+      const o = { enabled: !!r.enabled, ...obj(r, ['eyebrow', 'heading', 'intro', 'google_link', 'rating', 'count'], 500), embed: str(r.embed, 20000),
+        items: list(r.items, 20).map((it) => ({ name: str(it.name, 80), rating: Math.max(1, Math.min(5, parseInt(it.rating, 10) || 5)), date: str(it.date, 40), text: str(it.text, 1500) })).filter((it) => it.name && it.text) };
       if (o.google_link && !/^https?:\/\//i.test(o.google_link)) o.google_link = '';
       return o;
     })(),

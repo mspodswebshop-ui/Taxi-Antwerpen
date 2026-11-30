@@ -87,3 +87,37 @@
       .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Boeking aanvragen'; });
   });
 })();
+
+/* ---------- Review-schuifbalk ---------- */
+(function(){
+  document.querySelectorAll('[data-slider]').forEach(function(sl){
+    var track = sl.querySelector('.rv-track'), cards = track.children, dots = sl.querySelector('.rv-dots');
+    var prev = sl.querySelector('[data-dir="-1"]'), next = sl.querySelector('[data-dir="1"]');
+    function step(){ return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth; }
+    function perView(){ return Math.max(1, Math.round(track.clientWidth / step())); }
+    function pages(){ return Math.max(1, cards.length - perView() + 1); }
+    function idx(){ return Math.round(track.scrollLeft / step()); }
+    function go(i){ track.scrollTo({ left: Math.max(0, Math.min(i, pages() - 1)) * step(), behavior: 'smooth' }); }
+    function build(){
+      dots.innerHTML = '';
+      for (var i = 0; i < pages(); i++) (function(i){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ga naar review ' + (i + 1)); b.addEventListener('click', function(){ go(i); stop(); }); dots.appendChild(b); })(i);
+      update();
+    }
+    function update(){
+      var i = idx(), n = pages();
+      Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === Math.min(i, n - 1)); });
+      prev.disabled = i <= 0; next.disabled = i >= n - 1;
+      sl.querySelector('.rv-nav').style.display = n > 1 ? '' : 'none';
+    }
+    prev.addEventListener('click', function(){ go(idx() - 1); stop(); });
+    next.addEventListener('click', function(){ go(idx() + 1); stop(); });
+    var t; track.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener('resize', build);
+    // automatisch doorschuiven, stopt bij interactie
+    var auto = setInterval(function(){ var i = idx(); go(i >= pages() - 1 ? 0 : i + 1); }, 5000);
+    function stop(){ clearInterval(auto); }
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function(ev){ track.addEventListener(ev, stop, { passive: true }); });
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) stop();
+    build();
+  });
+})();

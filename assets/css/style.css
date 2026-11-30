@@ -330,3 +330,29 @@ a.btn[href*="wa.me"]:hover{background:var(--whatsapp,#25d366);filter:brightness(
   .book-form{padding:20px 16px;border-radius:18px}
   .bf-grid{grid-template-columns:minmax(0,1fr);gap:12px}
 }
+
+/* ===== Review-schuifbalk ===== */
+.rv-slider{position:relative}
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-track:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.rv-card{margin:0;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rv-top{display:flex;align-items:center;gap:12px}
+.rv-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent-light),var(--accent-dark));color:#0a0c10;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.rv-who{display:flex;flex-direction:column;min-width:0;flex:1}
+.rv-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-who small{color:var(--muted);font-size:.8rem}
+.rv-g{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0}
+.rv-g .ic{width:16px;height:16px}
+.rv-stars{color:#fbbc05;letter-spacing:2px;font-size:1.05rem}
+.rv-stars span{color:var(--border)}
+.rv-card blockquote{margin:0;color:var(--text);opacity:.92;font-size:.96rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.rv-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.rv-btn:hover{border-color:var(--accent);color:var(--accent)}
+.rv-btn:disabled{opacity:.35;cursor:default}
+.rv-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:60%}
+.rv-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--border);cursor:pointer;transition:width .2s,background .2s}
+.rv-dots button.on{width:22px;border-radius:6px;background:var(--accent)}
+@media (max-width:1024px){.rv-track{grid-auto-columns:calc((100% - 20px)/2)}}
+@media (max-width:640px){.rv-track{grid-auto-columns:86%;gap:14px}.rv-card{padding:18px}}
