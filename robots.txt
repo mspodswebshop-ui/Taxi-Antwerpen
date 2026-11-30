@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taxiantwerpp.com/sitemap.xml
+Sitemap: https://taxiantwerp.com/sitemap.xml
