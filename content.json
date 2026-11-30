@@ -1,0 +1,96 @@
+{
+  "site": {
+    "name": "Taxi Antwerp",
+    "wordmark_start": "TAXI",
+    "wordmark_mid": "@",
+    "wordmark_end": "ANTWERP",
+    "tagline": "Uw veiligheid, onze prioriteit",
+    "description": "Premium taxiservice in Antwerpen en omgeving. Vaste tarieven voor luchthaventransfers naar Zaventem, Charleroi, Schiphol en Düsseldorf. Comfortabel, betrouwbaar en discreet.",
+    "vat": "BTW BE 0767908616",
+    "service_area": "Antwerpen en omgeving"
+  },
+  "theme": {
+    "bg": "#0a0c10",
+    "surface": "#14181f",
+    "surface_2": "#1a1f28",
+    "border": "#232a35",
+    "accent": "#f7b500",
+    "accent_light": "#ffcb3d",
+    "accent_dark": "#d99a00",
+    "text": "#f6f8fb",
+    "muted": "#98a2b3",
+    "whatsapp": "#25d366"
+  },
+  "contact": {
+    "phone_display": "+32 494 629 782",
+    "phone_number": "+32494629782",
+    "whatsapp_display": "+32 489 51 49 97",
+    "whatsapp_number": "32489514997",
+    "whatsapp_message": "Hallo Taxi Antwerp, ik wil graag een rit boeken."
+  },
+  "contact_section": {
+    "eyebrow": "Contact",
+    "heading": "Klaar wanneer u dat bent",
+    "intro": "Boek het snelst via WhatsApp of bel ons rechtstreeks. Wij staan klaar voor uw rit in Antwerpen en omgeving."
+  },
+  "hero": {
+    "badge": "Binnen de 10 Min op Locatie",
+    "title_pre": "Taxi in",
+    "title_highlight": "Antwerpen",
+    "title_post": "- Uw veiligheid, Onze prioriteit.",
+    "intro": "Comfortabel, betrouwbaar en discreet onderweg — binnen de stad of naar Luchthavens. U boekt in seconden via WhatsApp en weet vooraf exact wat u betaalt.",
+    "primary_cta": "Boek via WhatsApp",
+    "card_title": "Snel een rit boeken",
+    "card_intro": "Stuur ons uw ophaaladres en bestemming — wij bevestigen meteen.",
+    "steps": [
+      "Vermeld ophaaladres & bestemming",
+      "Geef gewenste datum en tijd door",
+      "Ontvang direct bevestiging en prijs"
+    ]
+  },
+  "stats": [
+    { "value": "Vaste", "label": "tarieven vooraf" },
+    { "value": "10 Min", "label": "Wachttijd" },
+    { "value": "Stipt", "label": "& betrouwbaar" }
+  ],
+  "services_meta": {
+    "eyebrow": "Onze diensten",
+    "heading": "Eén taxiservice, voor elke rit",
+    "intro": "Van een korte rit door Antwerpen tot een transfer naar de luchthaven of een zakelijke afspraak — u rekent op dezelfde betrouwbare service."
+  },
+  "services": [
+    { "icon": "city", "title": "City Rides", "description": "Comfortabele ritten binnen Antwerpen en omgeving — van deur tot deur, op het moment dat het u uitkomt.", "points": ["Snel ter plaatse", "Vlot door de stad", "Comfortabele wagens"] },
+    { "icon": "plane", "title": "Luchthaventransfers", "description": "Vaste tarieven naar Zaventem, Charleroi, Schiphol en Düsseldorf. U weet vooraf exact wat u betaalt — geen verrassingen.", "points": ["Vaste prijs vooraf", "Stipt op tijd", "Hulp met bagage"] },
+    { "icon": "briefcase", "title": "Zakelijke transfers", "description": "Discrete service voor meetings en events. Betrouwbaar vervoer dat een professionele indruk maakt.", "points": ["Discreet & verzorgd", "Op afspraak", "Voor klanten & gasten"] }
+  ],
+  "usps_meta": {
+    "eyebrow": "Waarom Taxi Antwerp?",
+    "heading": "Reizen zonder zorgen"
+  },
+  "usps": [
+    { "icon": "shield", "title": "Veiligheid voorop", "description": "Uw veiligheid is onze prioriteit - ervaren chauffeurs en verzorgde wagens." },
+    { "icon": "tag", "title": "Vaste tarieven", "description": "Heldere, vaste prijzen voor luchthaventransfers. Wat u ziet, betaalt u." },
+    { "icon": "clock", "title": "Stipt & betrouwbaar", "description": "Op tijd opgehaald en vlot naar uw bestemming gebracht." },
+    { "icon": "star", "title": "Comfort & service", "description": "Comfortabele ritten met persoonlijke, discrete service van begin tot eind." }
+  ],
+  "fares_meta": {
+    "eyebrow": "Tarieven",
+    "heading": "Vaste prijzen voor luchthaventransfers",
+    "intro": "Geen verrassingen achteraf: U kent de prijs vóór u vertrekt. Onderstaande tarieven gelden voor een transfer vanuit Antwerpen.",
+    "note": "vaste prijs · enkele rit",
+    "cta_text": "Een andere bestemming of een rit binnen Antwerpen? Vraag vrijblijvend uw prijs op."
+  },
+  "fares": [
+    { "destination": "Brussel", "airport": "Zaventem (BRU)", "price": "€ 85,00", "featured": true },
+    { "destination": "Charleroi", "airport": "Brussels South (CRL)", "price": "€ 199,95", "featured": false },
+    { "destination": "Amsterdam", "airport": "Schiphol (AMS)", "price": "€ 275,00", "featured": false },
+    { "destination": "Düsseldorf", "airport": "Düsseldorf (DUS)", "price": "€ 325,00", "featured": false }
+  ],
+  "seo": {
+    "meta_title": "Taxi Antwerp - Taxi & Luchthaventransfers Antwerpen",
+    "meta_description": "Premium taxiservice in Antwerpen en omgeving. Vaste tarieven voor luchthaventransfers naar Zaventem, Charleroi, Schiphol en Düsseldorf. Comfortabel, betrouwbaar en discreet.",
+    "meta_keywords": "taxi Antwerpen, luchthaventransfer Antwerpen, taxi Zaventem, taxi Schiphol, taxi Charleroi, taxi Düsseldorf, zakelijk vervoer Antwerpen, Taxi Hoboken, Taxi wilrijk",
+    "canonical": "https://taxiantwerpp.com/",
+    "og_image": ""
+  }
+}

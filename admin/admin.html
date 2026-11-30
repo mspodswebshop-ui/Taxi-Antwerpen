@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Beheer — Taxi Antwerp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--surface:#14181f;--surface-2:#1a1f28;--border:#232a35;--accent:#f7b500;--text:#f6f8fb;--muted:#98a2b3;--ok:#25d366;--err:#ff5d5d}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+.admin-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;background:rgba(10,12,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.admin-brand{font-weight:800;letter-spacing:.02em}
+.admin-brand span{color:var(--accent);font-weight:600}
+.right{display:flex;gap:10px;align-items:center;font-size:.9rem}
+.right a{text-decoration:none;color:var(--muted)}
+.right a:hover{color:var(--text)}
+.wrap{max-width:920px;margin:0 auto;padding:24px 18px 120px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.tab-btn{flex-shrink:0;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.9rem}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#0a0c10}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.hint{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.field input[type=text],.field input[type=password],.field input[type=url],.field textarea,.field select{width:100%;padding:11px 13px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text)}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.field .count{float:right;font-weight:500;text-transform:none;letter-spacing:0}
+.count.warn{color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.color-field{display:flex;gap:12px;align-items:center;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:12px}
+.color-field input[type=color]{width:46px;height:46px;border:0;padding:0;background:none;border-radius:10px;cursor:pointer}
+.color-field .meta{flex:1;min-width:0}
+.color-field b{display:block;font-size:.85rem;margin-bottom:4px}
+.color-field input[type=text]{width:100%;padding:6px 8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:monospace}
+.repeat-item{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 16px 4px;margin-bottom:12px}
+.repeat-item .tools{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
+.mini{background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--muted)}
+.mini.del:hover{color:var(--err);border-color:var(--err)}
+.check{display:flex!important;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font-size:.92rem!important;color:var(--text)!important;cursor:pointer;margin-top:28px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#0a0c10;border:0;padding:12px 22px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn.small{padding:7px 14px;font-size:.85rem}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:10px;align-items:center;padding:14px;background:rgba(10,12,16,.95);backdrop-filter:blur(12px);border-top:1px solid var(--border)}
+.status{font-size:.88rem;color:var(--muted)}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+.serp{background:#fff;color:#202124;border-radius:12px;padding:16px;font-family:Arial,sans-serif}
+.serp .u{font-size:.8rem;color:#4d5156}
+.serp .t{color:#1a0dab;font-size:1.15rem;margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.serp .d{font-size:.88rem;color:#4d5156}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .card{width:100%;max-width:380px}
+.login .btn{width:100%;margin-top:6px}
+.msg{min-height:1.4em;margin-top:12px;font-size:.9rem;color:var(--err)}
+.banner{background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.4);color:#ffb3b3;border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:16px}
+code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:.85em}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.check{margin-top:0}.admin-top{padding:12px 14px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var VIEW=__VIEW__, SITE_URL=__SITE_URL__, ICONS=__ICONS__, CONFIG_OK=__CONFIG_OK__;
+var app=document.getElementById('app');
+function h(tag,attrs){var el=document.createElement(tag);attrs=attrs||{};for(var k in attrs){var v=attrs[k];if(v==null)continue;if(k==='text')el.textContent=v;else if(k==='html')el.innerHTML=v;else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);else if(k in el&&k!=='list')el[k]=v;else el.setAttribute(k,v);}for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c))c.forEach(function(x){if(x)el.appendChild(x);});else el.appendChild(typeof c==='string'?document.createTextNode(c):c);}return el;}
+
+/* ---------------- LOGIN ---------------- */
+if(VIEW==='login'){
+  var msg=h('p',{class:'msg'});
+  var u=h('input',{type:'text',autocomplete:'username',value:'admin'});
+  var p=h('input',{type:'password',autocomplete:'current-password'});
+  var b=h('button',{class:'btn',type:'submit',text:'Inloggen'});
+  var f=h('form',{onsubmit:function(e){e.preventDefault();b.disabled=true;msg.textContent='';
+    fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:u.value,pass:p.value})})
+    .then(function(r){return r.json().then(function(j){if(r.ok)location.reload();else{msg.textContent=j.error||'Inloggen mislukt.';b.disabled=false;}});})
+    .catch(function(){msg.textContent='Geen verbinding.';b.disabled=false;});}},
+    h('div',{class:'field'},h('label',{text:'Gebruikersnaam'}),u),
+    h('div',{class:'field'},h('label',{text:'Wachtwoord'}),p),b,msg);
+  app.appendChild(h('div',{class:'login'},h('div',{class:'card'},
+    h('h2',{html:'Taxi Antwerp <span style="color:var(--accent)">beheer</span>'}),
+    h('p',{class:'hint',text:'Log in om de inhoud van de site te wijzigen.'}),
+    CONFIG_OK?null:h('div',{class:'banner',html:'De server is nog niet volledig ingesteld. Vul in Render bij <b>Environment</b> <code>ADMIN_PASS</code> en <code>GITHUB_TOKEN</code> in.'}),
+    f)));
+  setTimeout(function(){p.focus();},50);
+  return;
+}
+
+/* ---------------- BEHEER ---------------- */
+var data=null, dirty=false;
+var status=h('span',{class:'status'});
+var saveBtn=h('button',{class:'btn',type:'button',text:'Wijzigingen opslaan',onclick:save});
+var prevBtn=h('button',{class:'btn secondary',type:'button',text:'Voorbeeld',onclick:preview});
+
+function get(path){return path.split('.').reduce(function(o,k){return o==null?undefined:o[k];},data);}
+function set(path,val){var ks=path.split('.'),o=data;for(var i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]];}o[ks[ks.length-1]]=val;touch();}
+function touch(){dirty=true;status.className='status';status.textContent='Niet-opgeslagen wijzigingen';}
+
+function counter(input,rec){var c=h('span',{class:'count'});function upd(){var n=input.value.length;c.textContent=n+' / '+rec;c.className='count'+(n>rec?' warn':'');}input.addEventListener('input',upd);upd();return c;}
+function text(label,path,opts){opts=opts||{};var tag=opts.area?'textarea':'input';
+  var el=h(tag,{type:opts.area?null:'text',value:get(path)||'',placeholder:opts.ph||null,rows:opts.rows||null});
+  if(opts.area)el.value=get(path)||'';
+  el.addEventListener('input',function(){set(path,el.value);if(opts.onchange)opts.onchange();});
+  var lab=h('label',{text:label});if(opts.max)lab.appendChild(counter(el,opts.max));
+  return h('div',{class:'field'},lab,el,opts.help?h('p',{class:'hint',style:'margin:6px 0 0',text:opts.help}):null);}
+function lines(label,path,rows){var el=h('textarea',{rows:rows||3});el.value=(get(path)||[]).join('\n');
+  el.addEventListener('input',function(){set(path,el.value.split('\n').map(function(s){return s.trim();}).filter(Boolean));});
+  return h('div',{class:'field'},h('label',{text:label}),el);}
+function color(label,path){var v=get(path)||'#000000';
+  var c=h('input',{type:'color',value:v}),t=h('input',{type:'text',value:v,maxLength:7});
+  c.addEventListener('input',function(){t.value=c.value;set(path,c.value);});
+  t.addEventListener('input',function(){if(/^#[0-9a-fA-F]{6}$/.test(t.value)){c.value=t.value;set(path,t.value);}});
+  return h('label',{class:'color-field'},c,h('span',{class:'meta'},h('b',{text:label}),t));}
+function grid(){return h('div',{class:'grid2'},Array.prototype.slice.call(arguments));}
+function card(title,hint){var kids=Array.prototype.slice.call(arguments,2);return h('div',{class:'card'},h('h2',{text:title}),hint?h('p',{class:'hint',text:hint}):null,kids);}
+
+function itemText(label,item,key,area){var el=h(area?'textarea':'input',{type:area?null:'text'});el.value=item[key]||'';el.addEventListener('input',function(){item[key]=el.value;touch();});return h('div',{class:'field'},h('label',{text:label}),el);}
+function itemLines(label,item,key){var el=h('textarea',{rows:3});el.value=(item[key]||[]).join('\n');el.addEventListener('input',function(){item[key]=el.value.split('\n').map(function(s){return s.trim();}).filter(Boolean);touch();});return h('div',{class:'field'},h('label',{text:label}),el);}
+function itemIcon(item){var s=h('select');ICONS.forEach(function(n){s.appendChild(h('option',{value:n,text:n,selected:item.icon===n}));});s.addEventListener('change',function(){item.icon=s.value;touch();});return h('div',{class:'field'},h('label',{text:'Icoon'}),s);}
+function itemCheck(label,item,key){var c=h('input',{type:'checkbox',checked:!!item[key]});c.addEventListener('change',function(){item[key]=c.checked;touch();});return h('div',{class:'field'},h('label',{class:'check'},c,' '+label));}
+
+function repeater(key,blank,build,addLabel){
+  var box=h('div');
+  function draw(){box.innerHTML='';var list=data[key]||(data[key]=[]);
+    list.forEach(function(item,i){
+      var tools=h('div',{class:'tools'},
+        i>0?h('button',{type:'button',class:'mini',text:'↑',title:'Omhoog',onclick:function(){list.splice(i-1,0,list.splice(i,1)[0]);touch();draw();}}):null,
+        i<list.length-1?h('button',{type:'button',class:'mini',text:'↓',title:'Omlaag',onclick:function(){list.splice(i+1,0,list.splice(i,1)[0]);touch();draw();}}):null,
+        h('button',{type:'button',class:'mini del',text:'Verwijderen',onclick:function(){if(confirmDel()){list.splice(i,1);touch();draw();}}}));
+      box.appendChild(h('div',{class:'repeat-item'},tools,build(item)));});
+  }
+  draw();
+  return h('div',null,box,h('button',{type:'button',class:'btn secondary small',text:addLabel,onclick:function(){(data[key]=data[key]||[]).push(JSON.parse(JSON.stringify(blank)));touch();draw();}}));
+}
+function confirmDel(){return window.confirm('Dit item verwijderen?');}
+
+function serpBox(){var u=h('div',{class:'u'}),t=h('div',{class:'t'}),d=h('div',{class:'d'});
+  function upd(){var s=data.seo||{};u.textContent=(s.canonical||SITE_URL||'').replace(/^https?:\/\//,'');t.textContent=s.meta_title||data.site.name||'';d.textContent=s.meta_description||data.site.description||'';}
+  upd();return {el:h('div',{class:'serp'},u,t,d),upd:upd};}
+
+var TABS=[
+ ['algemeen','Algemeen',function(){return [card('Bedrijfsgegevens','Naam, slogan en algemene info die overal op de site verschijnt.',
+   text('Bedrijfsnaam','site.name'),
+   grid(text('Logo deel 1','site.wordmark_start'),text('Logo midden (accent)','site.wordmark_mid')),
+   text('Logo deel 2','site.wordmark_end'),
+   text('Slogan / tagline','site.tagline'),
+   text('Korte omschrijving','site.description',{area:true}),
+   grid(text('BTW-nummer','site.vat'),text('Servicegebied','site.service_area')))];}],
+ ['kleuren','Kleuren',function(){return [card('Kleuren','Pas de huisstijl aan. Geldt voor de hele site na opslaan.',
+   h('div',{class:'colors'},color('Achtergrond','theme.bg'),color('Vlak','theme.surface'),color('Vlak (licht)','theme.surface_2'),color('Randen','theme.border'),color('Accent','theme.accent'),color('Accent licht','theme.accent_light'),color('Accent donker','theme.accent_dark'),color('Tekst','theme.text'),color('Tekst gedempt','theme.muted'),color('WhatsApp-knoppen','theme.whatsapp')))];}],
+ ['contact','Contact',function(){return [
+   card('Contact & boeken','Het WhatsApp-nummer is enkel cijfers met landcode (bv. 32489514997).',
+     grid(text('Telefoon (weergave)','contact.phone_display'),text('Telefoon (kies-nummer)','contact.phone_number')),
+     grid(text('WhatsApp (weergave)','contact.whatsapp_display'),text('WhatsApp-nummer (cijfers + landcode)','contact.whatsapp_number')),
+     text('Vooringevulde WhatsApp-boodschap','contact.whatsapp_message',{area:true})),
+   card('Contactsectie (teksten)',null,text('Bovenschrift','contact_section.eyebrow'),text('Titel','contact_section.heading'),text('Intro','contact_section.intro',{area:true}))];}],
+ ['hero','Hero',function(){return [
+   card('Hero (bovenste blok)',null,text('Badge-tekst','hero.badge'),
+     grid(text('Titel — deel vóór accent','hero.title_pre'),text('Titel — accentwoord','hero.title_highlight')),
+     text('Titel — deel ná accent','hero.title_post'),text('Introtekst','hero.intro',{area:true}),text('Tekst hoofd-knop','hero.primary_cta')),
+   card('Statistieken','Kleine cijfers/woorden onder de knoppen.',repeater('stats',{value:'',label:''},function(it){return grid(itemText('Waarde',it,'value'),itemText('Label',it,'label'));},'+ Statistiek toevoegen')),
+   card('Boekkaart',null,text('Titel','hero.card_title'),text('Intro','hero.card_intro'),lines('Stappen (één per regel)','hero.steps'))];}],
+ ['diensten','Diensten',function(){return [
+   card('Diensten — kopteksten',null,text('Bovenschrift','services_meta.eyebrow'),text('Titel','services_meta.heading'),text('Intro','services_meta.intro',{area:true})),
+   card('Diensten',null,repeater('services',{icon:'star',title:'',description:'',points:[]},function(it){return [grid(itemIcon(it),itemText('Titel',it,'title')),itemText('Omschrijving',it,'description',true),itemLines('Pluspunten (één per regel)',it,'points')];},'+ Dienst toevoegen'))];}],
+ ['usps','Waarom wij',function(){return [
+   card('Waarom wij — kopteksten',null,text('Bovenschrift','usps_meta.eyebrow'),text('Titel','usps_meta.heading')),
+   card('Pluspunten',null,repeater('usps',{icon:'star',title:'',description:''},function(it){return [grid(itemIcon(it),itemText('Titel',it,'title')),itemText('Omschrijving',it,'description',true)];},'+ Pluspunt toevoegen'))];}],
+ ['tarieven','Tarieven',function(){return [
+   card('Tarieven — kopteksten',null,text('Bovenschrift','fares_meta.eyebrow'),text('Titel','fares_meta.heading'),text('Intro','fares_meta.intro',{area:true}),
+     grid(text('Prijs-notitie (onder elke prijs)','fares_meta.note'),text('CTA-tekst onderaan','fares_meta.cta_text'))),
+   card('Bestemmingen & prijzen',null,repeater('fares',{destination:'',airport:'',price:'€ ',featured:false},function(it){return [grid(itemText('Bestemming',it,'destination'),itemText('Luchthaven',it,'airport')),grid(itemText('Prijs',it,'price'),itemCheck('Markeren als "Meest geboekt"',it,'featured'))];},'+ Bestemming toevoegen'))];}],
+ ['seo','SEO',function(){var sp=serpBox();data.seo=data.seo||{};return [
+   card('Zo verschijnt de site in Google',null,sp.el),
+   card('SEO','Titel, omschrijving en zoekwoorden voor Google en sociale media.',
+     text('Meta-titel','seo.meta_title',{max:60,onchange:sp.upd,help:'Ideaal 50–60 tekens. Zet het belangrijkste zoekwoord vooraan, bv. "Taxi Antwerpen".'}),
+     text('Meta-omschrijving','seo.meta_description',{area:true,max:160,onchange:sp.upd,help:'Ideaal 140–160 tekens. Dit is de tekst onder de titel in Google.'}),
+     text('Zoekwoorden (komma-gescheiden)','seo.meta_keywords',{area:true}),
+     text('Canonieke URL','seo.canonical',{ph:'https://taxiantwerpp.com/',onchange:sp.upd,help:'Het hoofdadres van de site. Laat op het eigen domein staan.'}),
+     text('Deelafbeelding (URL, optioneel)','seo.og_image',{ph:'https://…/foto.jpg',help:'Afbeelding die verschijnt als de link gedeeld wordt op WhatsApp/Facebook. 1200×630 px.'}))];}],
+ ['account','Account',function(){return [card('Inloggegevens','Gebruikersnaam en wachtwoord worden veilig op de server bewaard.',
+   h('p',{class:'hint',html:'Wachtwoord wijzigen: open de beheer-dienst in Render → <b>Environment</b> → pas <code>ADMIN_PASS</code> aan en sla op. De dienst herstart automatisch.'}))];}]
+];
+
+function build(){
+  app.innerHTML='';
+  var tabs=h('div',{class:'tabs'}),panels=h('div');
+  TABS.forEach(function(t,i){
+    var btn=h('button',{type:'button',class:'tab-btn',text:t[1]});
+    var panel=h('section',{class:'panel'},t[2]());
+    btn.addEventListener('click',function(){activate(t[0]);});
+    btn.dataset.tab=t[0];panel.dataset.panel=t[0];
+    tabs.appendChild(btn);panels.appendChild(panel);
+  });
+  app.appendChild(h('header',{class:'admin-top'},
+    h('span',{class:'admin-brand',html:''},document.createTextNode((data.site&&data.site.name||'Site')+' '),h('span',{text:'beheer'})),
+    h('div',{class:'right'},h('a',{href:SITE_URL,target:'_blank',rel:'noopener',text:'Bekijk site ↗'}),h('a',{href:'/logout',class:'btn secondary small',text:'Uitloggen'}))));
+  app.appendChild(h('div',{class:'wrap'},CONFIG_OK?null:h('div',{class:'banner',html:'Opslaan werkt pas als <code>GITHUB_TOKEN</code> in Render is ingesteld.'}),tabs,panels));
+  app.appendChild(h('div',{class:'savebar'},status,prevBtn,saveBtn));
+  activate((location.hash||'#algemeen').slice(1));
+}
+function activate(id){
+  if(!TABS.some(function(t){return t[0]===id;}))id='algemeen';
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.dataset.panel===id);});
+  history.replaceState(null,'','#'+id);
+}
+
+function save(){
+  saveBtn.disabled=true;status.className='status';status.textContent='Opslaan…';
+  fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json().then(function(j){if(r.status===401){location.reload();return;}
+     if(!r.ok)throw new Error(j.error||'Opslaan mislukt');
+     dirty=false;status.className='status ok';status.textContent='Opgeslagen ✓ De site staat binnen ± 1 minuut online.';});})
+   .catch(function(e){status.className='status err';status.textContent=e.message;})
+   .then(function(){saveBtn.disabled=false;});
+}
+function preview(){
+  var w=window.open('','_blank');
+  fetch('/api/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.text();})
+   .then(function(html){var url=URL.createObjectURL(new Blob([html],{type:'text/html'}));if(w)w.location=url;else location.href=url;})
+   .catch(function(){if(w)w.close();status.className='status err';status.textContent='Voorbeeld mislukt.';});
+}
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+
+app.appendChild(h('div',{class:'login'},h('p',{class:'hint',text:'Inhoud laden…'})));
+fetch('/api/content').then(function(r){if(r.status===401){location.reload();throw 0;}return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j;});})
+ .then(function(j){data=j;['site','theme','contact','contact_section','hero','services_meta','usps_meta','fares_meta','seo'].forEach(function(k){data[k]=data[k]||{};});build();})
+ .catch(function(e){if(e)app.innerHTML='<div class="login"><div class="card"><h2>Kon inhoud niet laden</h2><p class="hint"></p><a class="btn" href="/logout">Opnieuw inloggen</a></div></div>';if(e)app.querySelector('.hint').textContent=e.message||String(e);});
+})();
+</script>
+</body>
+</html>

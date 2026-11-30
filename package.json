@@ -1,0 +1,10 @@
+{
+  "name": "taxi-antwerp",
+  "private": true,
+  "description": "Taxi Antwerp website + beheer",
+  "scripts": {
+    "build": "node render.js",
+    "start": "node admin/server.js"
+  },
+  "engines": { "node": ">=18" }
+}
