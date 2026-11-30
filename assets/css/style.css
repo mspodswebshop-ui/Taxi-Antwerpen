@@ -183,90 +183,77 @@ ul,ol{margin:0;padding:0;list-style:none}
 .reviews-cta{margin-top:28px}
 .reviews-cta .ic{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px}
 
-/* ===== Mobiel compacter ===== */
+/* ===== Mobiel: normale, leesbare maten ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:860px){
-  html{scroll-padding-top:64px}
-  .header>.container{height:64px}
+  html{scroll-padding-top:68px}
+  .header>.container{height:68px}
   .hero{min-height:0}
   .section-head{margin-bottom:32px}
 }
 @media (max-width:560px){
-  body{font-size:15px}
-  .container{padding:0 18px}
-  .header>.container{height:60px}
-  .logo{font-size:.95rem;gap:8px}
-  .logo-badge{width:32px;height:32px;border-radius:9px}
-  .logo-badge svg{width:20px;height:20px}
-  .nav-toggle{width:40px;height:40px}
-  .nav-mobile a:not(.btn){padding:12px 2px}
+  body{font-size:16px}
+  .container{padding:0 20px}
+  .logo{font-size:1rem}
+  .logo-badge{width:36px;height:36px}
+  .logo-badge svg{width:22px;height:22px}
 
-  .hero{padding:88px 0 48px}
-  .hero-inner{gap:28px}
-  .badge{font-size:.76rem;padding:6px 11px;margin-bottom:16px}
-  .badge .ic{width:15px;height:15px}
-  .hero-title{font-size:1.85rem;line-height:1.15}
-  .hero-intro{font-size:.95rem;margin-top:14px}
-  .hero-actions{margin-top:22px;gap:10px}
-  .btn{padding:12px 18px;font-size:.92rem;border-radius:11px}
-  .btn .ic{width:18px;height:18px}
-  .stats{margin-top:26px;padding-top:18px;gap:18px;justify-content:space-between}
-  .stats dt{font-size:1.1rem}
-  .stats dd{font-size:.78rem}
+  .hero{padding:100px 0 56px}
+  .hero-inner{gap:32px}
+  .badge{font-size:.82rem;padding:7px 13px;margin-bottom:18px}
+  .badge .ic{width:16px;height:16px}
+  .hero-title{font-size:2.1rem;line-height:1.15}
+  .hero-intro{font-size:1rem;margin-top:16px}
+  .hero-actions{margin-top:24px;gap:10px}
+  .btn{padding:14px 20px;font-size:1rem}
+  .stats{margin-top:28px;padding-top:20px;gap:16px;justify-content:space-between}
+  .stats dt{font-size:1.25rem}
+  .stats dd{font-size:.85rem}
 
-  .book-card{padding:20px;border-radius:18px}
-  .book-card h2{font-size:1.2rem}
-  .book-card>.muted{font-size:.88rem}
-  .steps{margin:18px 0;gap:9px}
-  .steps li{padding:10px 12px;font-size:.88rem;gap:11px;border-radius:12px}
-  .step-num{width:26px;height:26px;font-size:.82rem}
-  .link-quiet{font-size:.85rem;margin-top:12px}
+  .book-card{padding:22px}
+  .book-card h2{font-size:1.3rem}
+  .book-card>.muted{font-size:.95rem}
+  .steps{margin:20px 0;gap:10px}
+  .steps li{padding:12px 14px;font-size:.95rem;gap:12px}
+  .step-num{width:28px;height:28px}
 
-  .section{padding:56px 0}
-  .section-head{margin-bottom:24px}
-  .eyebrow{font-size:.72rem;margin-bottom:8px}
-  .section-head h2,.contact-box h2{font-size:1.55rem}
-  .section-intro{font-size:.93rem;margin-top:10px}
+  .section{padding:64px 0}
+  .section-head{margin-bottom:28px}
+  .section-head h2,.contact-box h2{font-size:1.75rem}
+  .section-intro{font-size:1rem;margin-top:12px}
 
-  .grid-3,.grid-4,.fares{gap:12px}
-  .card,.usp{padding:20px;border-radius:16px}
-  .card-icon,.usp-icon,.fare-icon{width:42px;height:42px;border-radius:11px;margin-bottom:14px}
-  .card-icon .ic,.usp-icon .ic,.fare-icon .ic{width:21px;height:21px}
-  .card h3{font-size:1.1rem}
-  .usp h3{font-size:1rem}
-  .card>p,.usp p{font-size:.9rem}
-  .card-points{margin-top:14px;padding-top:14px;gap:7px}
-  .card-points li{font-size:.88rem}
+  .grid-3,.grid-4,.fares{gap:14px}
+  .card,.usp{padding:22px}
+  .card-icon,.usp-icon,.fare-icon{width:46px;height:46px;margin-bottom:16px}
+  .card-icon .ic,.usp-icon .ic,.fare-icon .ic{width:23px;height:23px}
+  .card h3{font-size:1.2rem}
+  .usp h3{font-size:1.08rem}
+  .card>p,.usp p{font-size:.95rem}
+  .card-points{margin-top:16px;padding-top:16px;gap:8px}
+  .card-points li{font-size:.95rem}
 
-  /* tarieven als compacte rijen */
-  .fare{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"icon name price" "icon airport note";column-gap:14px;row-gap:0;align-items:center;padding:16px 18px;border-radius:16px}
+  .fare{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"icon name price" "icon airport note";column-gap:14px;align-items:center;padding:18px}
   .fare-icon{grid-area:icon;margin:0}
-  .fare h3{grid-area:name;font-size:1.05rem}
-  .fare .airport{grid-area:airport;margin:0;font-size:.82rem}
-  .fare .price{grid-area:price;margin:0;font-size:1.25rem;text-align:right;white-space:nowrap}
-  .fare .price-note{grid-area:note;margin:0;font-size:.72rem;text-align:right}
+  .fare h3{grid-area:name;font-size:1.12rem}
+  .fare .airport{grid-area:airport;margin:0;font-size:.88rem}
+  .fare .price{grid-area:price;margin:0;font-size:1.35rem;text-align:right;white-space:nowrap}
+  .fare .price-note{grid-area:note;margin:0;font-size:.78rem;text-align:right}
   .fare.featured{margin-top:8px}
-  .fare-tag{top:-10px;left:18px;font-size:.66rem;padding:4px 10px}
-  .fares-cta{margin-top:20px;padding:18px;gap:14px}
-  .fares-cta p{font-size:.92rem}
+  .fares-cta{margin-top:22px;padding:20px;gap:14px}
 
-  .contact-box{padding:26px 18px;border-radius:20px}
-  .contact-grid{gap:24px}
-  .contact-row{padding:14px 16px;gap:12px}
-  .ci{width:40px;height:40px}
-  .contact-row .value{font-size:.98rem}
+  .contact-box{padding:28px 20px}
+  .contact-grid{gap:26px}
+  .contact-row{padding:16px 18px}
+  .contact-row .value{font-size:1.02rem}
 
-  .g-rating{padding:12px 16px;gap:10px;margin-bottom:20px}
-  .g-score{font-size:1.3rem}
+  .footer{padding:48px 0 96px}
+  .footer-inner{gap:30px}
+  .footer-bottom{margin-top:32px}
 
-  .footer{padding:44px 0 90px}
-  .footer-inner{gap:28px}
-  .footer-bottom{margin-top:28px;font-size:.8rem}
-
-  .fab{right:14px;bottom:14px;padding:13px}
-  .fab .ic{width:24px;height:24px}
+  .fab{right:16px;bottom:16px;padding:15px}
+  .fab .ic{width:26px;height:26px}
 }
 @media (max-width:360px){
-  .hero-title{font-size:1.6rem}
-  .stats{gap:12px}
-  .stats dt{font-size:1rem}
+  .hero-title{font-size:1.8rem}
+  .stats dt{font-size:1.1rem}
 }
