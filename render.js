@@ -364,6 +364,7 @@ ${items.map((it) => { const n = Math.max(1, Math.min(5, Math.round(Number(String
       <p>${esc(site.vat)}</p>
     </div>
   </div>
+<div class="weblity-credit" style="text-align:center;padding:12px 16px 4px;font-size:13px;line-height:1.4;opacity:.7">Made by <a href="https://weblity.onrender.com/" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px">Weblity</a></div>
 </footer>
 
 <a class="fab" ${waAttr} aria-label="${esc(hero.primary_cta)}">
